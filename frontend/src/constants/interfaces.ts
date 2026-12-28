@@ -14,3 +14,9 @@ export interface TransactionCardProps {
 	transaction: Transaction;
 	onSeeMore: (transaction: Transaction) => void;
 }
+
+export interface TransactionInfoDialogProps {
+	transaction: Transaction;
+	openDialog: boolean;
+	onClose: (transaction: Transaction) => void;
+}

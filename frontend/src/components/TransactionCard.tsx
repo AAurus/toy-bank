@@ -13,12 +13,12 @@ const TransactionCard: React.FC<TransactionCardProps> = ({
 	<Card sx={{ marginBottom: 2 }}>
 		<CardContent>
 			<Typography gutterBottom variant="h5" component="div">
-				{transaction.ts_date}
+				{transaction.ts_date.toDateString()}
 			</Typography>
 			<Typography variant="body2" sx={{ color: "text.secondary" }}>
-				{transaction.ts_amount}
-				{transaction.ts_from_acc}
-				{transaction.ts_to_acc}
+				{transaction.ts_amount.toFixed()}
+				{transaction.ts_from_acc.ac_id.toFixed()}
+				{transaction.ts_to_acc.ac_id.toFixed()}
 			</Typography>
 		</CardContent>
 		<CardActions>
