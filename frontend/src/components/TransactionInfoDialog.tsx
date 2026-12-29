@@ -7,14 +7,14 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import { TransactionInfoDialogProps } from "../constants/interfaces";
 
-const RoomInfoDialog: React.FC<TransactionInfoDialogProps> = ({
+const TransactionInfoDialog: React.FC<TransactionInfoDialogProps> = ({
 	transaction,
 	openDialog,
 	onClose,
 }) => {
 	return (
 		<Dialog open={openDialog} onClose={onClose}>
-			<DialogTitle>Room Details</DialogTitle>
+			<DialogTitle>Transaction Details</DialogTitle>
 			<DialogContent>
 				<Typography variant="h6">
 					{transaction.ts_date.toDateString()}
@@ -38,4 +38,4 @@ const RoomInfoDialog: React.FC<TransactionInfoDialogProps> = ({
 	);
 };
 
-export default RoomInfoDialog;
+export default TransactionInfoDialog;

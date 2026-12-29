@@ -20,3 +20,9 @@ export interface TransactionInfoDialogProps {
 	openDialog: boolean;
 	onClose: (transaction: Transaction) => void;
 }
+
+export interface NewTransactionDialogProps {
+	openDialog: boolean;
+	onClose: () => void;
+	onSubmit: () => void;
+}
