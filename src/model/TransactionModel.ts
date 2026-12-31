@@ -1,4 +1,16 @@
-import mongoose from "mongoose";
+import mongoose, { Model, Document, Types } from "mongoose";
+
+export interface ITransactionDocument extends Document {
+	date: Date;
+	amount: number;
+	from: Types.ObjectId;
+	to: Types.ObjectId;
+	desc: string;
+}
+
+export interface ITransaction extends ITransactionDocument {}
+
+export interface ITransactionModel extends Model<ITransaction> {}
 
 const transactionSchema = new mongoose.Schema({
 	date: {
@@ -25,6 +37,9 @@ const transactionSchema = new mongoose.Schema({
 	},
 });
 
-const Transaction = mongoose.model("Transaction", transactionSchema);
+const Transaction: ITransactionModel = mongoose.model<
+	ITransaction,
+	ITransactionModel
+>("Transaction", transactionSchema);
 
 export default Transaction;

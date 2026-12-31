@@ -1,18 +1,42 @@
-import mongoose from "mongoose";
-import bcrypt from "bcryptjs";
+import mongoose, { Model, Types } from "mongoose";
+
+export interface IAccountDocument extends Document {
+	owner: Types.ObjectId;
+	accountNum: number;
+	balance: number;
+	name?: string;
+}
+
+export interface IAccount extends IAccountDocument {}
+
+export interface IAccountModel extends Model<IAccount> {}
 
 const accountSchema = new mongoose.Schema({
 	owner: {
-		type: mongoose.SchemaTypes.ObjectId,
+		type: Types.ObjectId,
 		required: true,
 		ref: "User",
 	},
-	id: {
+	accountNum: {
+		type: Number,
+		index: {
+			unique: true,
+		},
+		required: true,
+	},
+	balance: {
 		type: Number,
 		required: true,
 	},
+	name: {
+		type: String,
+		required: false,
+	},
 });
 
-const Account = mongoose.model("Account", accountSchema);
+const Account: IAccountModel = mongoose.model<IAccount, IAccountModel>(
+	"Account",
+	accountSchema,
+);
 
 export default Account;
