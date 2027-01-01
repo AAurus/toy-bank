@@ -55,7 +55,7 @@ export default class Server {
 			const request = req.body;
 			this.validateQuery(request);
 			const { username, password } = request;
-			const results = await this.facade.userController.authenticateUser(
+			const results = await this.facade.users.authenticateUser(
 				username,
 				password,
 			);
@@ -69,19 +69,87 @@ export default class Server {
 		}
 	}
 
+	// Register New User
+
 	private static async addNewUser(req: Request, res: Response): Promise<void> {
 		try {
 			const request = req.body;
 			this.validateQuery(request);
 			const { username, password } = request;
-			const results = await this.facade.userController.registerUser(
-				username,
-				password,
-			);
+			const results = await this.facade.users.registerUser(username, password);
 			if (results) {
 				res.status(StatusCodes.OK).json({ result: true });
 			} else {
 				res.status(StatusCodes.OK).json({ result: false });
+			}
+		} catch (error) {
+			// send error codes
+		}
+	}
+
+	// add new account to user
+
+	private static async addNewAccount(
+		req: Request,
+		res: Response,
+	): Promise<void> {
+		try {
+			const request = req.body;
+			this.validateQuery(request);
+		} catch (error) {
+			// send error codes
+		}
+	}
+
+	// list accounts for user
+
+	private static async getAccounts(req: Request, res: Response): Promise<void> {
+		try {
+			const request = req.body;
+			this.validateQuery(request);
+			const { userid } = request;
+			const results = await this.facade.accounts.listUserAccounts(userid);
+			res.status(StatusCodes.OK).json({ accounts: results });
+		} catch (error) {
+			// send error codes
+		}
+	}
+
+	// list transaction history for account
+
+	private static async getTransactions(
+		req: Request,
+		res: Response,
+	): Promise<void> {
+		try {
+			const request = req.body;
+			this.validateQuery(request);
+			const { accountid } = request;
+			const results =
+				await this.facade.transactions.getTransactionsOnAccount(accountid);
+			res.status(StatusCodes.OK).json({ transactions: results });
+		} catch (error) {
+			// send error codes
+		}
+	}
+
+	// make new transaction on account
+
+	private static async newTransaction(
+		req: Request,
+		res: Response,
+	): Promise<void> {
+		try {
+			const request = req.body;
+			this.validateQuery(request);
+			const { from, to, amount } = request;
+			const result = await this.facade.transactions.newTransaction(
+				from,
+				to,
+				amount,
+			);
+			if (result) {
+				res.status(StatusCodes.OK).json({ result: true });
 			}
 		} catch (error) {
 			// send error codes
