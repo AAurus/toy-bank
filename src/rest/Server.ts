@@ -26,7 +26,15 @@ export default class Server {
 		this.express.use(session());
 	}
 
-	private registerRoutes(): void {}
+	private registerRoutes(): void {
+		this.express.get("/echo/:msg", Server.echo);
+		this.express.post("/register/:username/:password", Server.addNewAccount);
+		this.express.put("/login/:username/:password", Server.authenticateUser);
+		this.express.get("/accounts/:userid", Server.getAccounts);
+		this.express.post("/accounts/:userid", Server.addNewAccount);
+		this.express.get("/transactions/:accountid", Server.getTransactions);
+		this.express.get("/transactions/:from/:to/:amount", Server.newTransaction);
+	}
 
 	// Echo
 
@@ -98,6 +106,9 @@ export default class Server {
 		try {
 			const request = req.body;
 			this.validateQuery(request);
+			const { userid } = request;
+			const result = await this.facade.accounts.registerAccount(userid);
+			res.status(StatusCodes.OK).json({ result: result });
 		} catch (error) {
 			// send error codes
 		}
