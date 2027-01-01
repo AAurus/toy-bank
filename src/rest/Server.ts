@@ -2,6 +2,7 @@ import express, { Application, Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
 import * as http from "http";
 import cors from "cors";
+import session from "express-session";
 
 import BankFacade from "../controller/BankFacade";
 
@@ -22,6 +23,7 @@ export default class Server {
 		this.express.use(express.json());
 		this.express.use(express.raw({ type: "application/*", limit: "10mb" }));
 		this.express.use(cors());
+		this.express.use(session());
 	}
 
 	private registerRoutes(): void {}
