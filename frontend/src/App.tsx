@@ -1,9 +1,11 @@
 import * as React from "react";
-import logo from "./logo.svg";
+// import logo from "./logo.svg";
 import "./App.css";
 
+import ToyDashboard from "./ToyDashboard";
+
 function App() {
-	return <div className="App">{/* put the dashboard in the bag */}</div>;
+	return <ToyDashboard></ToyDashboard>;
 }
 
 export default App;

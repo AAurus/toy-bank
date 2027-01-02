@@ -1,13 +1,20 @@
 export interface Account {
-	ac_id: Number;
-	ac_name: string;
+	accountNum: number;
+	balance: number;
+	name?: string;
 }
 
 export interface Transaction {
-	ts_date: Date;
-	ts_from_acc: Account;
-	ts_to_acc: Account;
-	ts_amount: Number;
+	date: Date;
+	from: number;
+	to: number;
+	amount: number;
+	desc?: string;
+}
+
+export interface LoginCardProps {
+	onLogin: () => void;
+	onRegister: () => void;
 }
 
 export interface TransactionCardProps {
@@ -22,7 +29,10 @@ export interface TransactionInfoDialogProps {
 }
 
 export interface NewTransactionDialogProps {
+	from: Account;
 	openDialog: boolean;
 	onClose: () => void;
 	onSubmit: () => void;
 }
+
+export interface AccountCard {}

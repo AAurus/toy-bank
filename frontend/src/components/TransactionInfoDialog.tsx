@@ -16,17 +16,15 @@ const TransactionInfoDialog: React.FC<TransactionInfoDialogProps> = ({
 		<Dialog open={openDialog} onClose={onClose}>
 			<DialogTitle>Transaction Details</DialogTitle>
 			<DialogContent>
-				<Typography variant="h6">
-					{transaction.ts_date.toDateString()}
+				<Typography variant="h6">{transaction.date.toDateString()}</Typography>
+				<Typography variant="body1">
+					<strong>Amount:</strong> {transaction.amount.toString()}
 				</Typography>
 				<Typography variant="body1">
-					<strong>Amount:</strong> {transaction.ts_amount.toString()}
+					<strong>From:</strong> {transaction.from}
 				</Typography>
 				<Typography variant="body1">
-					<strong>From:</strong> {transaction.ts_from_acc.ac_name}
-				</Typography>
-				<Typography variant="body1">
-					<strong>To:</strong> {transaction.ts_to_acc.ac_name}
+					<strong>To:</strong> {transaction.to}
 				</Typography>
 			</DialogContent>
 			<DialogActions>
